@@ -1,0 +1,15 @@
+{% extends "riders/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>Login</h1>
+  <form method="POST">
+    {% csrf_token %}
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p class="small">No account? <a href="{% url 'register' %}">Register</a></p>
+</div>
+
+{% endblock %}

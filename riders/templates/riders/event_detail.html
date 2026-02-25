@@ -1,0 +1,56 @@
+{% extends "riders/base.html" %}
+{% block content %}
+
+<div class="card">
+  {% if event.image %}<img src="{{ event.image.url }}" alt="event" style="width: 100%; max-height: 400px; object-fit: cover;">{% endif %}
+  <h1>{{ event.title }}</h1>
+  
+  <div class="meta" style="margin-bottom: 20px;">
+    <span class="pill">📍 {{ event.location }}</span>
+    <span class="pill">📅 {{ event.date }}</span>
+    <span class="pill">🕒 {{ event.time }}</span>
+  </div>
+
+  <h2>Event Details</h2>
+  <p>{{ event.description }}</p>
+
+  {% if user.is_authenticated %}
+    {% if has_applied %}
+      <div class="card" style="background-color: #4caf50; margin-top: 20px;">
+        <p><b>✓ You have already applied to this event</b></p>
+      </div>
+    {% else %}
+      <h2 style="margin-top: 30px;">Apply for This Event</h2>
+      <form method="POST" class="form">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+          {{ form.name }}
+          {% if form.name.errors %}<div class="error">{{ form.name.errors }}</div>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.bike_type.id_for_label }}">{{ form.bike_type.label }}</label>
+          {{ form.bike_type }}
+          {% if form.bike_type.errors %}<div class="error">{{ form.bike_type.errors }}</div>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="error">{{ form.email.errors }}</div>{% endif %}
+        </div>
+
+        <button type="submit" class="btn" style="background-color: #4caf50;">Apply Now</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <div class="card" style="background-color: #2196F3; margin-top: 20px;">
+      <p><b>Please <a href="{% url 'login' %}" style="color: white; text-decoration: underline;">login</a> to apply for this event</b></p>
+    </div>
+  {% endif %}
+
+  <a href="{% url 'upcoming' %}" class="btn" style="margin-top: 20px;">← Back to Events</a>
+</div>
+
+{% endblock %}

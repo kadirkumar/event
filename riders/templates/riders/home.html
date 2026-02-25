@@ -1,0 +1,18 @@
+{% extends "riders/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>Ride. Meet. Explore.</h1>
+  <p>Welcome to Bike Riders community.</p>
+
+  <div class="row">
+    {% if not user.is_authenticated %}
+      <a class="btn" href="{% url 'login' %}">Login</a>
+      <a class="btn-ghost" href="{% url 'register' %}">Register</a>
+    {% else %}
+      <a class="btn-ghost" href="{% url 'profile' %}">View Profile</a>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

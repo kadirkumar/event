@@ -1,0 +1,41 @@
+{% extends "riders/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>Apply for {{ event.title }}</h1>
+  
+  <div class="meta" style="margin-bottom: 20px;">
+    <span class="pill">📍 {{ event.location }}</span>
+    <span class="pill">📅 {{ event.date }}</span>
+    <span class="pill">🕒 {{ event.time }}</span>
+  </div>
+
+  <form method="POST" class="form">
+    {% csrf_token %}
+    
+    <div class="form-group">
+      <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+      {{ form.name }}
+      {% if form.name.errors %}<div class="error">{{ form.name.errors }}</div>{% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.bike_type.id_for_label }}">{{ form.bike_type.label }}</label>
+      {{ form.bike_type }}
+      {% if form.bike_type.errors %}<div class="error">{{ form.bike_type.errors }}</div>{% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+      {{ form.email }}
+      {% if form.email.errors %}<div class="error">{{ form.email.errors }}</div>{% endif %}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn" style="background-color: #4caf50;">Submit Application</button>
+      <a href="{% url 'event_detail' event.id %}" class="btn">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

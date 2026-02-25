@@ -1,0 +1,35 @@
+{% extends "riders/base.html" %}
+{% block content %}
+
+<h1>All Events</h1>
+
+<div class="card">
+  <form method="GET">
+    <div class="row">
+      <input type="text" name="q" placeholder="Search title or location..." value="{{ q }}">
+      <button class="btn" type="submit">Search</button>
+    </div>
+  </form>
+</div>
+
+<div class="grid">
+  {% for e in events %}
+    <div class="card">
+      {% if e.image %}<img src="{{ e.image.url }}" alt="event">{% endif %}
+      <h3>{{ e.title }}</h3>
+      <div class="meta">
+        <span class="pill">📍 {{ e.location }}</span>
+        <span class="pill">📅 {{ e.date }}</span>
+        <span class="pill">🕒 {{ e.time }}</span>
+      </div>
+      <p>{{ e.description|truncatewords:15 }}</p>
+      <div class="actions">
+        <a href="{% url 'event_detail' e.id %}">View Details</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card"><p>No events found.</p></div>
+  {% endfor %}
+</div>
+
+{% endblock %}

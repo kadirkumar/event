@@ -1,0 +1,32 @@
+{% extends "riders/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>My Profile</h1>
+  <p><b style="color:#fff;">Username:</b> {{ user.username }}</p>
+  <p><b style="color:#fff;">Email:</b> {{ user.email|default:"(not set)" }}</p>
+</div>
+
+<h2>My Upcoming Events</h2>
+<div class="grid">
+  {% for app in applied_events %}
+    <div class="card">
+      {% if app.event.image %}<img src="{{ app.event.image.url }}" alt="event">{% endif %}
+      <h3>{{ app.event.title }}</h3>
+      <div class="meta">
+        <span class="pill">📍 {{ app.event.location }}</span>
+        <span class="pill">📅 {{ app.event.date }}</span>
+        <span class="pill">🕒 {{ app.event.time }}</span>
+      </div>
+      <p><b>My Details:</b></p>
+      <p>Name: {{ app.name }}</p>
+      <p>Bike: {{ app.bike_type }}</p>
+      <p>Email: {{ app.email }}</p>
+      <p><small>Applied: {{ app.applied_at|date:"M d, Y H:i" }}</small></p>
+    </div>
+  {% empty %}
+    <div class="card"><p>No upcoming events. Check available events and apply!</p></div>
+  {% endfor %}
+</div>
+
+{% endblock %}

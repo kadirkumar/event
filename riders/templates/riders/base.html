@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bike Riders</title>
+  <style>
+    :root{ --bg:#000; --panel:#0f0f0f; --panel2:#111; --gold:#d4af37; --text:#fff; --muted:#cfcfcf; }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:Arial, sans-serif; background:var(--bg); color:var(--text); }
+    a{ color:var(--gold); text-decoration:none; }
+    a:hover{ color:#fff; }
+    .nav{
+      position:sticky; top:0; z-index:10;
+      background:linear-gradient(180deg,#0b0b0b,#0f0f0f);
+      border-bottom:2px solid var(--gold);
+      padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{ font-weight:800; letter-spacing:.5px; }
+    .nav-links{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+    .wrap{ max-width:1050px; margin:26px auto; padding:0 16px 40px; }
+    .card{
+      background:linear-gradient(180deg,var(--panel),var(--panel2));
+      border:1px solid rgba(212,175,55,.65);
+      border-radius:14px;
+      padding:16px;
+      box-shadow:0 0 22px rgba(212,175,55,.10);
+      margin:14px 0;
+    }
+    .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    h1,h2,h3{ color:var(--gold); margin:6px 0 12px; }
+    p{ color:var(--muted); margin:8px 0; line-height:1.45; }
+    .btn{
+      display:inline-block;
+      background:var(--gold);
+      color:#000;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:800;
+      border:none;
+      cursor:pointer;
+    }
+    .btn:hover{ background:#fff; }
+    .btn-ghost{
+      display:inline-block;
+      background:transparent;
+      color:var(--gold);
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:800;
+      border:1px solid rgba(212,175,55,.8);
+      cursor:pointer;
+    }
+    .btn-ghost:hover{ color:#000; background:#fff; border-color:#fff; }
+    input, textarea{
+      width:100%;
+      background:#000;
+      color:#fff;
+      border:1px solid rgba(212,175,55,.75);
+      border-radius:10px;
+      padding:10px 12px;
+      margin:8px 0 12px;
+      outline:none;
+    }
+    img{ max-width:100%; border-radius:12px; border:2px solid rgba(212,175,55,.7); }
+    .meta{ display:flex; gap:10px; flex-wrap:wrap; }
+    .pill{ border:1px solid rgba(212,175,55,.55); color:#fff; padding:6px 10px; border-radius:999px; font-size:13px; }
+    .msg{ padding:10px 12px; border-radius:12px; margin:10px 0; border:1px solid rgba(212,175,55,.45); background:#0c0c0c; }
+    .footer{ text-align:center; color:#777; padding:16px 0 0; }
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .row > *{ flex:1; }
+    .small{ font-size:13px; color:#aaa; }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="brand"><a class="brand" href="{% url 'home' %}">🏍 BIKE RIDERS</a></div>
+
+    <div class="nav-links">
+      <a href="{% url 'upcoming' %}">Upcoming</a>
+      <a href="{% url 'events' %}">All Events</a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">Profile</a>
+      {% endif %}
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="wrap">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+    <div class="footer">© 2026 Bike Riders Event</div>
+  </div>
+
+</body>
+</html>
