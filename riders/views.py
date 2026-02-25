@@ -15,12 +15,14 @@ def home(request):
 
 
 # ✅ Upcoming Events page
+@login_required(login_url='login')
 def upcoming_events(request):
     events = Event.objects.filter(date__gte=dt_date.today()).order_by("date", "time")
     return render(request, "riders/upcoming.html", {"events": events})
 
 
 # ✅ All Events page
+@login_required(login_url='login')
 def all_events(request):
     q = request.GET.get("q", "").strip()
     events = Event.objects.all()
@@ -33,6 +35,7 @@ def all_events(request):
 
 
 # ✅ Event Detail page (with apply option)
+@login_required(login_url='login')
 def event_detail(request, event_id):
     event = get_object_or_404(Event, id=event_id)
     has_applied = EventApplication.objects.filter(user=request.user, event=event).exists() if request.user.is_authenticated else False
@@ -57,7 +60,7 @@ def event_detail(request, event_id):
 
 
 # ✅ Apply to Event
-@login_required
+@login_required(login_url='login')
 def apply_event(request, event_id):
     event = get_object_or_404(Event, id=event_id)
     
@@ -82,7 +85,7 @@ def apply_event(request, event_id):
 
 
 # ✅ Profile page (user)
-@login_required
+@login_required(login_url='login')
 def profile(request):
     # Get upcoming events user has applied to
     applied_events = EventApplication.objects.filter(
@@ -145,5 +148,8 @@ def login_view(request):
 
 # ✅ Logout
 def logout_view(request):
-    logout(request)
+    if request.method == "POST":
+        logout(request)
+        messages.success(request, "You have been logged out successfully!")
+        return redirect("home")
     return redirect("home")

@@ -79,15 +79,14 @@
     <div class="brand"><a class="brand" href="{% url 'home' %}">🏍 BIKE RIDERS</a></div>
 
     <div class="nav-links">
-      <a href="{% url 'upcoming' %}">Upcoming</a>
-      <a href="{% url 'events' %}">All Events</a>
-
       {% if user.is_authenticated %}
+        <a href="{% url 'upcoming' %}">Upcoming</a>
+        <a href="{% url 'events' %}">All Events</a>
         <a href="{% url 'profile' %}">Profile</a>
-      {% endif %}
-
-      {% if user.is_authenticated %}
-        <a href="{% url 'logout' %}">Logout</a>
+        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn-ghost" style="border:none; background:transparent; color:var(--gold); padding:10px 14px; cursor:pointer; font-weight:800;">Logout</button>
+        </form>
       {% else %}
         <a href="{% url 'login' %}">Login</a>
         <a href="{% url 'register' %}">Register</a>
